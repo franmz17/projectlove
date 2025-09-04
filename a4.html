@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carta Elegante</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Georgia', serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #fdfcfb, #e2d1c3);
+      overflow: hidden;
+      flex-direction: column;
+    }
+
+    .mensaje-inicial {
+      position: absolute;
+      top: 10%;
+      font-size: 1.7rem;
+      text-align: center;
+      opacity: 0;
+      color: #5c3d2e;
+      animation: aparecer 2s forwards;
+      font-style: italic;
+      z-index: 10;
+    }
+
+    @keyframes aparecer {
+      to { opacity: 1; }
+    }
+
+    /* ===== SOBRE ===== */
+    .sobre {
+      position: relative;
+      width: 320px;
+      height: 200px;
+      background: #fff;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      cursor: pointer;
+      border: 2px solid #d6bfa9;
+      border-radius: 6px;
+      overflow: hidden;
+      z-index: 2;
+      transition: opacity 1s ease;
+    }
+
+    .tapa {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: #c69c6d;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      z-index: 2;
+    }
+
+    .corazon {
+      position: absolute;
+      top: 40%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 2.5rem;
+      color: #fff;
+      background: #a0522d;
+      padding: 10px;
+      border-radius: 50%;
+      box-shadow: 0 0 8px rgba(0,0,0,0.3);
+      z-index: 3;
+      animation: latir 1.2s infinite;
+    }
+
+    @keyframes latir {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -50%) scale(1.2); }
+    }
+
+    /* ===== HOJA ===== */
+    .hoja {
+      position: absolute;
+      bottom: -100%;
+      left: 50%;
+      transform: translateX(-50%) scale(0.8);
+      width: 90%;
+      max-width: 500px;
+      height: 0;
+      background: #fffdf7;
+      border: 2px solid #d6bfa9;
+      border-radius: 6px;
+      padding: 0;
+      box-sizing: border-box;
+      text-align: center;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      opacity: 0;
+      transition: all 1.8s ease;
+      z-index: 5;
+      overflow: hidden;
+    }
+
+    .hoja h2 {
+      margin-top: 0;
+      font-size: 1.6rem;
+      color: #5c3d2e;
+    }
+
+    .contenido {
+      margin-top: 15px;
+      padding: 0 10px;
+      text-align: center;
+    }
+
+    /* ===== FRASE FINAL ===== */
+    .frase-final {
+      margin-top: 25px;
+      font-size: 2rem;
+      font-family: 'Georgia', serif;
+      font-style: italic;
+      color: #7a2e46;
+      text-align: center;
+      min-height: 60px;
+    }
+
+    /* ===== ESTADOS AL ABRIR ===== */
+    .abierto .hoja {
+      bottom: 10%;
+      height: 75vh;
+      padding: 30px;
+      transform: translateX(-50%) scale(1);
+      opacity: 1;
+      z-index: 5;
+    }
+
+    .abierto .sobre {
+      opacity: 0;
+    }
+
+    /* ===== BOTÓN GATO ===== */
+    .boton-gato {
+      display: none;
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #fff;
+      border: 2px solid #444;
+      border-radius: 50%;
+      padding: 12px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      z-index: 20;
+      animation: moverGato 2s infinite alternate;
+    }
+
+    .boton-gato span {
+      font-size: 2rem;
+      display: block;
+    }
+
+    @keyframes moverGato {
+      from { transform: translateY(0); }
+      to { transform: translateY(-8px); }
+    }
+
+    /* ===== SECCIÓN FINAL ===== */
+    .final {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      animation: aparecer 2s forwards;
+      z-index: 50; /* siempre encima de corazones */
+      position: relative;
+    }
+
+    .imagen-final {
+      width: 500px; /* más grande */
+      max-width: 90vw;
+      height: auto;
+      border: 6px solid #7a2e46;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      background: #fff;
+    }
+
+    .mensaje-promesa {
+      font-size: 1.3rem;
+      font-family: 'Brush Script MT', cursive;
+      color: #5c3d2e;
+      max-width: 600px;
+      min-height: 60px;
+      z-index: 51;
+    }
+
+    .fecha-final {
+      margin-top: 15px;
+      font-size: 1.2rem;
+      font-style: italic;
+      color: #7a2e46;
+      z-index: 51;
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="musica" src="all-of-me.mp3" preload="auto"></audio>
+
+  <div class="mensaje-inicial" id="mensaje">✨ Espero que te guste este detalle con todo mi amor ✨</div>
+
+  <div class="sobre" id="sobre">
+    <div class="tapa"></div>
+    <div class="corazon">❤</div>
+  </div>
+
+  <div class="hoja" id="hoja">
+    <h2>💌 Para ti, mi amor 💌</h2>
+    <div class="contenido">
+      <p>
+        Feliz cumpleaños, amor. No sabes lo feliz que me hace poder celebrar contigo tus 23 años. Llevamos 13 meses juntos y, aunque ya son casi 11 años de conocernos, siento que cada día descubro algo nuevo y bonito de ti. Quiero agradecerte por todo lo que me has dado, por apoyarme en estos meses cuando me he sentido mal y he pensado que estaba fallando. Tú estabas ahí… siempre has estado ahí. Tu cariño y tu paciencia me han hecho más fuerte. Eres mi alegría, mi paz y mi motivación. Ojalá este nuevo año de vida te traiga todo lo que mereces y yo pueda seguir a tu lado para vivirlo contigo. Te amo con todo mi corazón.
+      </p>
+    </div>
+
+    <!-- Frase final animada -->
+    <div class="frase-final" id="fraseFinal"></div>
+  </div>
+
+  <!-- Botón Gato -->
+  <button class="boton-gato" id="botonGato">
+    <span>🐈</span>
+    Presiona aquí
+  </button>
+
+  <!-- Sección Final -->
+  <div class="final" id="final">
+    <img src="foto-final.jpg" alt="Nosotros" class="imagen-final">
+    <div class="mensaje-promesa" id="mensajePromesa"></div>
+    <div class="fecha-final" id="fechaFinal"></div>
+  </div>
+
+  <script>
+    const sobre = document.getElementById('sobre');
+    const mensaje = document.getElementById('mensaje');
+    const musica = document.getElementById('musica');
+    const fraseFinalDiv = document.getElementById("fraseFinal");
+    const botonGato = document.getElementById("botonGato");
+    const hoja = document.getElementById("hoja");
+    const final = document.getElementById("final");
+    const mensajePromesa = document.getElementById("mensajePromesa");
+    const fechaFinal = document.getElementById("fechaFinal");
+
+    const frasesExtras = [
+      "Siempre contigo 💕",
+      "Eres mi todo 🌹",
+      "Amor eterno 💖",
+      "Mi felicidad eres tú ✨",
+      "Para siempre juntos 💍"
+    ];
+
+    function crearDecoracion() {
+      const elemento = document.createElement('div');
+      if (Math.random() > 0.5) {
+        elemento.innerHTML = '🖤';
+        elemento.style.fontSize = Math.random() * 20 + 20 + 'px';
+      } else {
+        elemento.innerHTML = frasesExtras[Math.floor(Math.random() * frasesExtras.length)];
+        elemento.style.fontSize = '1rem';
+        elemento.style.fontStyle = 'italic';
+        elemento.style.color = '#3b2c35';
+      }
+      elemento.style.position = 'absolute';
+      elemento.style.left = Math.random() * 100 + 'vw';
+      elemento.style.top = '-10%';
+      elemento.style.animation = `caer ${8 + Math.random() * 4}s linear forwards`;
+      elemento.style.zIndex = 0;
+      document.body.appendChild(elemento);
+
+      setTimeout(() => elemento.remove(), 12000);
+    }
+
+    sobre.addEventListener('click', () => {
+      document.body.classList.add('abierto');
+      if (mensaje) mensaje.remove();
+      musica.play();
+
+      setInterval(crearDecoracion, 1000);
+
+      // frase final palabra por palabra
+      const frase = "I love you with all of me, with my light and my darkness. 💕";
+      const palabras = frase.split(" ");
+      let i = 0;
+
+      function escribirFrase() {
+        if (i < palabras.length) {
+          fraseFinalDiv.innerHTML += palabras[i] + " ";
+          i++;
+          setTimeout(escribirFrase, 500);
+        }
+      }
+      setTimeout(escribirFrase, 30000);
+
+      // mostrar botón de gato después de 1 minuto
+      setTimeout(() => {
+        botonGato.style.display = "block";
+      }, 60000);
+    });
+
+    // Botón gato -> muestra imagen final y mensaje
+    botonGato.addEventListener("click", () => {
+      hoja.style.display = "none";
+      botonGato.style.display = "none";
+      final.style.display = "flex";
+
+      const promesa = "A pesar de los problemas, siempre nos quedaremos juntos. El destino nos quiso unidos, y la voluntad de Dios también. Así que nuestro amor será para siempre. ❤️";
+      const palabras = promesa.split(" ");
+      let i = 0;
+
+      function escribirPromesa() {
+        if (i < palabras.length) {
+          mensajePromesa.innerHTML += palabras[i] + " ";
+          i++;
+          setTimeout(escribirPromesa, 400);
+        } else {
+          // mostrar fecha al final
+          fechaFinal.innerHTML = "19/07/24 HASTA SIEMPRE ❤️";
+        }
+      }
+      escribirPromesa();
+    });
+
+    const style = document.createElement('style');
+    style.innerHTML = `
+      @keyframes caer {
+        0% { opacity: 1; transform: translateY(0) rotate(0deg); }
+        100% { top: 110%; opacity: 0; transform: translateY(100vh) rotate(360deg); }
+      }
+    `;
+    document.head.appendChild(style);
+  </script>
+
+</body>
+</html>
+
